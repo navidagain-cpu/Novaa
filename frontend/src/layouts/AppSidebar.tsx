@@ -50,7 +50,7 @@ const DOCS_URL = 'https://docs.sanaei.dev/';
 const REPO_URL = 'https://github.com/navidagain-cpu/Novaa';
 const LOGOUT_KEY = '__logout__';
 const RAIL_WIDTH = 72;
-const SIDER_WIDTH = 220;
+const SIDER_WIDTH = 248;
 const SIDEBAR_PINNED_KEY = 'sidebar-pinned';
 
 let hoveredAcrossRemounts = false;
@@ -144,7 +144,7 @@ function ThemeCycleButton({
 
 function readSidebarPinned() {
   try {
-    return localStorage.getItem(SIDEBAR_PINNED_KEY) === 'true';
+    return localStorage.getItem(SIDEBAR_PINNED_KEY) !== 'false';
   } catch {
     return false;
   }
@@ -540,6 +540,30 @@ export default function AppSidebar() {
         </div>
       </Drawer>
 
+      {!drawerOpen && (
+        <nav className="novaa-mobile-nav" aria-label="Novaa">
+          {navItems.filter((item) => ['/', '/clients', '/inbounds', '/nodes'].includes(item.key)).map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.key || (item.key === '/' && pathname === '');
+            return (
+              <button
+                type="button"
+                key={item.key}
+                className={active ? 'is-active' : undefined}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => openLink(item.key)}
+              >
+                <Icon aria-hidden />
+                <span>{item.title}</span>
+              </button>
+            );
+          })}
+          <button type="button" onClick={() => setDrawerOpen(true)} aria-label={t('menu.openMenu')}>
+            <MenuOutlined aria-hidden />
+            <span>{t('menu.openMenu')}</span>
+          </button>
+        </nav>
+      )}
       {!drawerOpen && (
         <button
           className="drawer-handle"
