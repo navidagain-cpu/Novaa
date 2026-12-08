@@ -390,3 +390,45 @@
 .column-picker-check {
   pointer-events: none;
 }
+
+/* Novaa client workspace — existing filters, selection and warning states remain intact. */
+.novaa-clients-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.novaa-clients-heading h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  color: var(--ant-color-text);
+  font-weight: 700;
+}
+.novaa-clients-count {
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: var(--ant-color-primary);
+  background: var(--ant-color-primary-bg);
+  font-variant-numeric: tabular-nums;
+}
+.clients-page .summary-card { border-radius: 16px; }
+.clients-page .summary-card .summary-stat {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 12px;
+}
+.clients-page .ant-table-thead > tr > th {
+  font-weight: 650;
+  background: var(--ant-color-fill-quaternary);
+}
+.clients-page .ant-table-tbody > tr > td { padding-block: 11px; }
+.clients-page .client-card { border-radius: 14px; padding: 14px; }
+.clients-page .email-cell .email { font-weight: 650; }
+.clients-page .dot { margin-right: 0; margin-inline-end: 4px; }
+@media (max-width: 768px) {
+  .clients-page .summary-card .summary-stat { padding: 8px; }
+  .novaa-clients-heading { margin-bottom: 10px; }
+}

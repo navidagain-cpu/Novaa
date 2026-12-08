@@ -27,7 +27,7 @@ export default function ThroughputCard({
   const { t } = useTranslation();
   const { token } = theme.useToken();
   const accent = token.colorPrimary;
-  const downColor = token.colorTextTertiary;
+  const downColor = token.colorSuccess;
   const available = status.metricAvailable('netTraffic');
   const formatSpeed = useSpeedFormatter();
   const speedUnit = useSpeedUnit();
@@ -93,8 +93,8 @@ export default function ThroughputCard({
           data={available ? up : []}
           data2={available ? down : []}
           labels={labels}
-          height={isMobile ? 140 : 186}
-          strokeWidth={1.75}
+          height={isMobile ? 160 : 218}
+          strokeWidth={2}
           fillOpacity={0.24}
           showTooltip
           showLegend={false}

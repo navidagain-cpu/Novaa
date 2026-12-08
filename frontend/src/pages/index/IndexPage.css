@@ -529,3 +529,30 @@
 .novaa-overview-heading h1 { margin: 6px 0 0; color: var(--ant-color-text); font-size: clamp(22px, 3vw, 30px); line-height: 1.25; }
 .index-page .ov-tile, .index-page .ov-wide-card { border-radius: 16px; }
 @media (max-width: 768px) { .novaa-overview-heading { padding: 14px; } }
+
+/* Metric surfaces use the current theme and never obscure warning colours. */
+.index-page .ov-tile, .index-page .ov-wide-card {
+  border: 1px solid var(--ant-color-border-secondary);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.045);
+}
+.index-page .ov-tile-head { padding-inline: var(--ov-pad); }
+.index-page .ov-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ov-accent) 12%, transparent);
+}
+.index-page .ov-tile-number { font-weight: 700; }
+.index-page .ov-wide-legend { flex-wrap: wrap; gap: 8px 18px; }
+@media (max-width: 560px) {
+  .index-page .ov-vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-page .ov-tile-number { font-size: 24px; }
+  .index-page .ov-tile-foot { flex-wrap: wrap; }
+  .index-page .ov-wide-legend { margin-inline-start: 0; }
+}
+@media (max-width: 340px) {
+  .index-page .ov-vitals { grid-template-columns: minmax(0, 1fr); }
+}

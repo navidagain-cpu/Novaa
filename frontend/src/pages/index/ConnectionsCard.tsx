@@ -23,7 +23,7 @@ export default function ConnectionsCard({
   const { t } = useTranslation();
   const { token } = theme.useToken();
   const accent = token.colorPrimary;
-  const udpColor = token.colorTextTertiary;
+  const udpColor = token.colorInfo;
 
   const referenceLines = useMemo(
     () => [
@@ -61,8 +61,8 @@ export default function ConnectionsCard({
           data={tcp}
           data2={udp}
           labels={labels}
-          height={isMobile ? 120 : 170}
-          strokeWidth={1.5}
+          height={isMobile ? 140 : 202}
+          strokeWidth={2}
           fillOpacity={0.24}
           showTooltip
           showLegend={false}
