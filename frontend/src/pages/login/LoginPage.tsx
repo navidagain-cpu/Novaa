@@ -33,8 +33,6 @@ import { LoginFormSchema, TwoFactorCodeSchema, type LoginFormValues } from '@/sc
 import NovaaMark from '@/components/ui/NovaaMark';
 import './LoginPage.css';
 
-const HEADLINE_INTERVAL_MS = 2000;
-
 type LoginForm = LoginFormValues;
 
 const basePath = window.X_UI_BASE_PATH || '';
@@ -51,20 +49,10 @@ export default function LoginPage() {
   const [fetched, setFetched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [twoFactorEnable, setTwoFactorEnable] = useState(false);
-  const [headlineIndex, setHeadlineIndex] = useState(0);
   const methods = useForm<LoginForm>({
     defaultValues: { username: '', password: '', twoFactorCode: '' },
   });
   const [lang, setLang] = useState<string>(() => LanguageManager.getLanguage());
-
-  const headlineWords = useMemo(() => [t('pages.login.hello'), t('pages.login.title')], [t]);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setHeadlineIndex((i) => (i + 1) % headlineWords.length);
-    }, HEADLINE_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [headlineWords.length]);
 
   useEffect(() => {
     let cancelled = false;
@@ -176,21 +164,39 @@ export default function LoginPage() {
             </Popover>
           </div>
 
-          <div className="login-wrapper">
+          <div className="login-wrapper novaa-signin-grid">
+            <aside className="novaa-signin-identity">
+              <div className="novaa-signin-wordmark">
+                <NovaaMark className="novaa-login-mark" />
+                <span>Novaa</span>
+              </div>
+              <div className="novaa-signin-art" aria-hidden="true">
+                <svg viewBox="0 0 360 280" fill="none">
+                  <ellipse cx="180" cy="140" rx="150" ry="76" stroke="#ad98ff" strokeOpacity=".5" transform="rotate(-35 180 140)" />
+                  <ellipse cx="180" cy="140" rx="150" ry="76" stroke="#ad98ff" strokeOpacity=".5" transform="rotate(35 180 140)" />
+                  <circle cx="180" cy="140" r="79" fill="#8061ef" fillOpacity=".22" stroke="#b8a7ff" />
+                  <circle cx="180" cy="140" r="47" stroke="#d1c5ff" strokeWidth="2" />
+                  <path d="M157 164V116L203 164V116" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="57" cy="187" r="6" fill="#b9a7ff" />
+                  <circle cx="298" cy="92" r="6" fill="#fff" />
+                </svg>
+              </div>
+              <div className="novaa-signin-caption">NETWORK MANAGEMENT</div>
+            </aside>
             {!fetched ? (
               <div className="login-loading">
                 <Spin size="large" />
               </div>
             ) : (
               <div className="login-card">
-                <div className="brand">
-                  <NovaaMark className="novaa-login-mark" />
-                  <span className="brand-name">Novaa</span>
-                  <span className="brand-accent" aria-hidden="true" />
+                <div className="novaa-signin-form-heading">
+                  <span className="novaa-signin-mobile-mark">
+                    <NovaaMark />
+                    Novaa
+                  </span>
+                  <h1>{t('pages.login.title')}</h1>
+                  <p>{t('login')}</p>
                 </div>
-                <h2 className="welcome">
-                  <b key={headlineIndex}>{headlineWords[headlineIndex]}</b>
-                </h2>
 
                 <FormProvider {...methods}>
                   <Form

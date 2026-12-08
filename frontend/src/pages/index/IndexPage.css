@@ -595,3 +595,121 @@
   grid-template-columns: minmax(0, 1fr);
 }
 }
+
+/* Novaa command center: live traffic first, resource cards second, operations separate. */
+.index-page .ov-page {
+  max-width: 1500px;
+  margin-inline: auto;
+  gap: 18px;
+}
+.novaa-command-center {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 26px;
+  background: linear-gradient(125deg, #17122e, #42278b);
+  color: #fff;
+}
+.novaa-command-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.novaa-command-eyebrow {
+  color: #d3c7ff;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+.novaa-command-center h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 750;
+}
+.novaa-engine-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #e6deff;
+}
+.novaa-engine-state > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ffffff20;
+}
+.novaa-command-traffic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+.novaa-command-traffic > div {
+  padding: 18px;
+  border: 1px solid #ffffff24;
+  border-radius: 18px;
+  background: #ffffff10;
+  min-width: 0;
+}
+.novaa-command-traffic span {
+  display: block;
+  color: #ded4ff;
+  font-size: 12px;
+}
+.novaa-command-traffic strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(18px, 2.4vw, 30px);
+  overflow-wrap: anywhere;
+}
+.novaa-quicklinks {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.novaa-quicklinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 10px;
+  border: 1px solid #ffffff29;
+  border-radius: 14px;
+  color: #fff;
+  background: #ffffff0f;
+  text-align: center;
+}
+.novaa-quicklinks a:hover,
+.novaa-quicklinks a:focus-visible {
+  background: #ffffff26;
+  color: #fff;
+}
+.novaa-operations {
+  background: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border-secondary);
+  padding: 20px;
+  border-radius: 18px;
+}
+.novaa-operations h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+@media (max-width: 768px) {
+  .novaa-command-center {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    border-radius: 20px;
+  }
+  .novaa-command-traffic > div {
+    padding: 12px;
+  }
+  .novaa-quicklinks a {
+    flex-direction: column;
+    font-size: 12px;
+  }
+}
