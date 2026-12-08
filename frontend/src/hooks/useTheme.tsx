@@ -106,24 +106,26 @@ const initialDark = resolveDark(initialMode, systemPrefersDark());
 applyDom(initialDark, initialUltra && initialDark);
 
 const DARK_TOKENS = {
-  colorBgBase: '#1a1b1f',
-  colorBgLayout: '#1a1b1f',
-  colorBgContainer: '#23252b',
-  colorBgElevated: '#2d2f37',
+  colorPrimary: '#a58bfa',
+  colorBgBase: '#101122',
+  colorBgLayout: '#101122',
+  colorBgContainer: '#1a1c31',
+  colorBgElevated: '#252742',
 };
 const ULTRA_DARK_TOKENS = {
+  colorPrimary: '#a58bfa',
   colorBgBase: '#000',
   colorBgLayout: '#000',
   colorBgContainer: '#101013',
   colorBgElevated: '#1a1a1e',
 };
 const DARK_LAYOUT_TOKENS = {
-  bodyBg: '#1a1b1f',
-  headerBg: '#15161a',
+  bodyBg: '#101122',
+  headerBg: '#121323',
   headerColor: '#ffffff',
-  footerBg: '#1a1b1f',
-  siderBg: '#15161a',
-  triggerBg: '#23252b',
+  footerBg: '#101122',
+  siderBg: '#121323',
+  triggerBg: '#1a1c31',
   triggerColor: '#ffffff',
 };
 const ULTRA_DARK_LAYOUT_TOKENS = {
@@ -136,9 +138,9 @@ const ULTRA_DARK_LAYOUT_TOKENS = {
   triggerColor: '#ffffff',
 };
 const DARK_MENU_TOKENS = {
-  darkItemBg: '#15161a',
-  darkSubMenuItemBg: '#1a1b1f',
-  darkPopupBg: '#23252b',
+  darkItemBg: '#121323',
+  darkSubMenuItemBg: '#101122',
+  darkPopupBg: '#1a1c31',
 };
 const ULTRA_DARK_MENU_TOKENS = {
   darkItemBg: '#050507',
@@ -156,6 +158,7 @@ const STATISTIC_TOKENS = {
   titleFontSize: 11,
 };
 const LIGHT_CONTRAST_TOKENS = {
+  colorPrimary: '#6540d4',
   colorTextDescription: 'rgba(0, 0, 0, 0.58)',
   colorTextTertiary: 'rgba(0, 0, 0, 0.58)',
   colorTextPlaceholder: '#767676',
@@ -164,9 +167,9 @@ const LIGHT_CONTRAST_TOKENS = {
   colorSuccessText: '#237804',
 };
 const LIGHT_BUTTON_TOKENS = {
-  colorPrimary: '#0958d9',
-  colorPrimaryHover: '#2468e5',
-  colorPrimaryActive: '#073ea8',
+  colorPrimary: '#5833c7',
+  colorPrimaryHover: '#6948da',
+  colorPrimaryActive: '#4827a8',
 };
 
 // hashed:false drops the `:where(.css-<hash>)` wrapper antd puts around every

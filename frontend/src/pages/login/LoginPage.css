@@ -415,3 +415,32 @@
 .login-sponsor {
   margin-top: 20px;
 }
+
+/* Novaa login: restrained violet surfaces in all existing theme modes. */
+.login-app {
+  --color-accent: #6540d4;
+  --blob-1: rgba(124, 92, 238, 0.32);
+  --blob-2: rgba(146, 117, 244, 0.2);
+  --blob-3: rgba(99, 102, 241, 0.16);
+  --blob-4: rgba(163, 139, 250, 0.12);
+  --blob-5: rgba(99, 102, 241, 0.12);
+  background: linear-gradient(135deg, #f3efff, #f8f9ff);
+}
+.login-app.is-dark {
+  --color-accent: #b19aff;
+  --bg-card: rgba(24, 25, 45, 0.86);
+  --bg-card-solid: #191a2d;
+  --blob-1: rgba(112, 78, 223, 0.28);
+  --blob-2: rgba(90, 67, 181, 0.24);
+  --blob-3: rgba(83, 91, 190, 0.16);
+  --blob-4: rgba(115, 93, 180, 0.1);
+  --blob-5: rgba(142, 115, 230, 0.12);
+  background: radial-gradient(ellipse at 25% 15%, #211b40, #0d1020 70%);
+}
+.login-app.is-dark.is-ultra { background: radial-gradient(ellipse at 25% 15%, #150f28, #000 65%); }
+.novaa-login-mark { width: 60px; height: 60px; }
+.login-app .brand-name { font-size: 34px; letter-spacing: -0.045em; background: none; color: var(--color-text); -webkit-text-fill-color: currentColor; }
+.login-app .brand-accent { background: var(--color-accent); }
+.login-app .welcome { font-size: clamp(20px, 5vw, 26px); }
+.login-app .login-card { border-radius: 24px; }
+@media (max-width: 480px) { .login-wrapper { padding-block-start: 76px; } }

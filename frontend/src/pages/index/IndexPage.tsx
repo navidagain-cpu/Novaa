@@ -225,6 +225,10 @@ export default function IndexPage() {
                 />
               ) : (
                 <div className="ov-page">
+                  <header className="novaa-overview-heading">
+                    <span className="novaa-overview-kicker">NOVAA</span>
+                    <h1>{t('menu.dashboard')}</h1>
+                  </header>
                   <OverviewActionBar
                     status={status}
                     isMobile={isMobile}

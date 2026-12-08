@@ -39,6 +39,7 @@ import type { ThemeMode } from '@/hooks/useTheme';
 import { useAllSettings } from '@/api/queries/useAllSettings';
 import { useCommandPalette } from '@/components/command-palette/useCommandPalette';
 import { PANEL_ROUTES } from '@/routes/panelRoutes';
+import NovaaMark from '@/components/ui/NovaaMark';
 import './AppSidebar.css';
 
 const DONATE_URL = 'https://donate.sanaei.dev/';
@@ -376,7 +377,9 @@ export default function AppSidebar() {
       >
         <div className="sider-brand">
           <div className="brand-block">
-            <span className="brand-text">{railCollapsed ? '3X' : '3X-UI'}</span>
+            <NovaaMark className="novaa-sidebar-mark" />
+            {!railCollapsed && <span className="brand-text">Novaa</span>}
+            {railCollapsed && <span className="novaa-visually-hidden">Novaa</span>}
           </div>
           {!railCollapsed && (
             <div className="brand-actions">
@@ -465,7 +468,8 @@ export default function AppSidebar() {
       >
         <div className="drawer-header">
           <div className="brand-block">
-            <span className="drawer-brand">3X-UI</span>
+            <NovaaMark className="novaa-sidebar-mark" />
+            <span className="drawer-brand">Novaa</span>
           </div>
           <div className="drawer-header-actions">
             <DocsButton ariaLabel={t('menu.docs') || 'Documentation'} />
