@@ -41,6 +41,21 @@ if (( ${#packages[@]} )); then
 fi
 systemctl is-active --quiet docker || systemctl start docker
 docker info >/dev/null
+# Docker's Ubuntu package may omit the CLI plugin required by the Dockerfile.
+if ! docker buildx version >/dev/null 2>&1; then
+  apt-get update
+  if dpkg-query -W -f='${Status}' docker-ce-cli 2>/dev/null | grep -q 'install ok installed'; then
+    candidates=(docker-buildx-plugin docker-buildx)
+  else
+    candidates=(docker-buildx docker-buildx-plugin)
+  fi
+  for pkg in "${candidates[@]}"; do
+    if apt-cache show "$pkg" >/dev/null 2>&1 && apt-get install -y --no-install-recommends "$pkg"; then
+      if docker buildx version >/dev/null 2>&1; then break; fi
+    fi
+  done
+fi
+docker buildx version >/dev/null 2>&1 || die 'Buildx missing or broken. Install the Buildx package matching your Docker distribution.'
 if docker container inspect "$name" >/dev/null 2>&1; then
   die 'Novaa container already exists; refusing to replace it.'
 fi
