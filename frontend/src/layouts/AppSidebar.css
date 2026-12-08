@@ -371,12 +371,29 @@ body.dark .ant-drawer-body .drawer-menu .ant-menu-item-group-list {
 }
 
 /* Novaa identity: keep navigation and upstream actions intact. */
-.brand-block { gap: 7px; }
-.novaa-sidebar-mark { width: 26px; height: 26px; flex: none; }
-.brand-text, .drawer-brand { font-weight: 750; letter-spacing: -0.035em; }
-.sider-brand { padding-inline: 10px; }
-.ant-layout-sider-collapsed .sider-brand { justify-content: center; }
-.ant-layout-sider-collapsed .novaa-sidebar-mark { width: 34px; height: 34px; }
+.brand-block {
+  gap: 7px;
+}
+.novaa-sidebar-mark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.brand-text,
+.drawer-brand {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.sider-brand {
+  padding-inline: 10px;
+}
+.ant-layout-sider-collapsed .sider-brand {
+  justify-content: center;
+}
+.ant-layout-sider-collapsed .novaa-sidebar-mark {
+  width: 34px;
+  height: 34px;
+}
 .novaa-visually-hidden {
   position: absolute;
   width: 1px;
@@ -385,7 +402,15 @@ body.dark .ant-drawer-body .drawer-menu .ant-menu-item-group-list {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-body.dark .ant-drawer-content, body.dark .ant-drawer-body { background-color: #121323; }
+body.dark .ant-drawer-content,
+body.dark .ant-drawer-body {
+  background-color: #121323;
+}
 
-[dir='rtl'] .drawer-handle { left: auto; right: 12px; }
-[dir='rtl'] .sider-brand { padding-inline: 10px; }
+[dir='rtl'] .drawer-handle {
+  left: auto;
+  right: 12px;
+}
+[dir='rtl'] .sider-brand {
+  padding-inline: 10px;
+}

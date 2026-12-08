@@ -413,7 +413,9 @@
   background: var(--ant-color-primary-bg);
   font-variant-numeric: tabular-nums;
 }
-.clients-page .summary-card { border-radius: 16px; }
+.clients-page .summary-card {
+  border-radius: 16px;
+}
 .clients-page .summary-card .summary-stat {
   margin: 0;
   padding: 10px 12px;
@@ -424,11 +426,25 @@
   font-weight: 650;
   background: var(--ant-color-fill-quaternary);
 }
-.clients-page .ant-table-tbody > tr > td { padding-block: 11px; }
-.clients-page .client-card { border-radius: 14px; padding: 14px; }
-.clients-page .email-cell .email { font-weight: 650; }
-.clients-page .dot { margin-right: 0; margin-inline-end: 4px; }
+.clients-page .ant-table-tbody > tr > td {
+  padding-block: 11px;
+}
+.clients-page .client-card {
+  border-radius: 14px;
+  padding: 14px;
+}
+.clients-page .email-cell .email {
+  font-weight: 650;
+}
+.clients-page .dot {
+  margin-right: 0;
+  margin-inline-end: 4px;
+}
 @media (max-width: 768px) {
-  .clients-page .summary-card .summary-stat { padding: 8px; }
-  .novaa-clients-heading { margin-bottom: 10px; }
+  .clients-page .summary-card .summary-stat {
+  padding: 8px;
+}
+  .novaa-clients-heading {
+  margin-bottom: 10px;
+}
 }
