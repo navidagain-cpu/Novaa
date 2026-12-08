@@ -56,6 +56,7 @@ export async function readyI18n(scope: LanguageScope = 'panel') {
   }
   // The html files ship lang="en"; screen readers pick their voice from it (s-ui#1293).
   document.documentElement.lang = i18next.language;
+  document.documentElement.dir = /^(fa|ar)(-|$)/i.test(i18next.language) ? 'rtl' : 'ltr';
   await loadAntdLocale(i18next.language);
   return i18next;
 }

@@ -1,0 +1,58 @@
+name: Publish Novaa Beta 2 preview
+
+on:
+  push:
+    branches:
+      - novaa/v0.1-branding
+    paths:
+      - '.github/workflows/novaa-publish-beta2.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: novaa-publish-beta2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_SHA: '75dd737af810ff47d9ff068adfcfd0dd5926fe6e'
+      SOURCE_RUN: '48172553239'
+      RELEASE_TAG: novaa-beta2
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check upgrade script syntax
+        run: bash -n scripts/update-novaa-beta2.sh
+      - name: Download successful pinned build
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = navidagain-cpu/Novaa
+          gh run view "$SOURCE_RUN" --json headSha,conclusion > run.json
+          jq -e --arg sha "$SOURCE_SHA" '.headSha == $sha and .conclusion == "success"' run.json >/dev/null
+          mkdir assets
+          for arch in amd64 arm64; do
+            gh run download "$SOURCE_RUN" --name "novaa-ubuntu24.04-$arch" --dir assets
+            (
+              cd assets
+              f="novaa-ubuntu24.04-$arch.tar.gz"
+              sha256sum --strict -c "$f.sha256"
+              test "$(tar -xOf "$f" x-ui/novaa-source-commit)" = "$SOURCE_SHA"
+            )
+          done
+      - name: Publish preview assets (not latest stable)
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" assets/*.tar.gz assets/*.sha256 \
+            --target "$SOURCE_SHA" --prerelease --latest=false \
+            --title "Novaa Beta 2" \
+            --notes "Ubuntu 24.04 preview packages from verified successful build $SOURCE_RUN. Frontend and Go build succeeded; production deployment and database upgrade are not yet validated. Preserves upstream licensing and module identity."

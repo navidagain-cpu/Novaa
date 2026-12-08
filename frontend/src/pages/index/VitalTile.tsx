@@ -70,7 +70,7 @@ export default function VitalTile({
         <Sparkline
           data={data}
           height={isMobile ? 48 : 62}
-          strokeWidth={1.5}
+          strokeWidth={2}
           fillOpacity={0.3}
           showGrid={false}
           showMarker={false}

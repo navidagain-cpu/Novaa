@@ -1,5 +1,6 @@
 import { lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { Button, ConfigProvider, Layout, Modal, Result, Spin, message } from 'antd';
 import {
   CopyOutlined,
@@ -8,6 +9,11 @@ import {
   DatabaseOutlined,
   HddOutlined,
   SwapOutlined,
+  TeamOutlined,
+  ClusterOutlined,
+  ImportOutlined,
+  ArrowUpOutlined,
+  ArrowDownOutlined,
 } from '@ant-design/icons';
 
 import { HttpUtil, CPUFormatter, SizeFormatter, ClipboardManager, FileManager } from '@/utils';
@@ -225,28 +231,45 @@ export default function IndexPage() {
                 />
               ) : (
                 <div className="ov-page">
-                  <OverviewActionBar
-                    status={status}
-                    isMobile={isMobile}
-                    accessLogEnable={accessLogEnable}
-                    panelVersion={displayVersion}
-                    latestVersion={panelUpdateInfo.latestVersion}
-                    updateAvailable={panelUpdateInfo.updateAvailable}
-                    historyRange={historyRange}
-                    onHistoryRangeChange={changeHistoryRange}
-                    onStopXray={stopXray}
-                    onRestartXray={restartXray}
-                    onOpenLogs={() => setLogsOpen(true)}
-                    onOpenXrayLogs={() => setXrayLogsOpen(true)}
-                    onOpenAmneziaWGLogs={() => setAmneziawgLogsOpen(true)}
-                    onOpenConfig={openConfig}
-                    onOpenBackup={() => setBackupOpen(true)}
-                    onOpenSystemHistory={() => setSysHistoryOpen(true)}
-                    onOpenXrayMetrics={() => setXrayMetricsOpen(true)}
-                    onOpenPanelUpdate={() => setPanelUpdateOpen(true)}
-                    onOpenVersionSwitch={() => setVersionOpen(true)}
-                  />
-
+                  <header className="novaa-command-center">
+                    <div className="novaa-command-copy">
+                      <span className="novaa-command-eyebrow">NOVAA / WORKSPACE</span>
+                      <h1>{t('menu.dashboard')}</h1>
+                      <span className="novaa-engine-state">
+                        <span style={{ background: status.xray.color }} />
+                        Xray · {t(
+                          status.xray.state === 'running'
+                            ? 'pages.index.xrayStatusRunning'
+                            : status.xray.state === 'stop'
+                              ? 'pages.index.xrayStatusStop'
+                              : 'pages.index.xrayStatusUnknown',
+                        )}
+                      </span>
+                    </div>
+                    <div className="novaa-command-traffic">
+                      <div>
+                        <span><ArrowUpOutlined aria-hidden /> {t('pages.index.sent')}</span>
+                        <strong dir="ltr">
+                          {status.metricAvailable('netTraffic')
+                            ? SizeFormatter.sizeFormat(status.netTraffic.sent)
+                            : '—'}
+                        </strong>
+                      </div>
+                      <div>
+                        <span><ArrowDownOutlined aria-hidden /> {t('pages.index.received')}</span>
+                        <strong dir="ltr">
+                          {status.metricAvailable('netTraffic')
+                            ? SizeFormatter.sizeFormat(status.netTraffic.recv)
+                            : '—'}
+                        </strong>
+                      </div>
+                    </div>
+                    <nav className="novaa-quicklinks" aria-label={t('menu.dashboard')}>
+                      <Link to="/clients"><TeamOutlined aria-hidden />{t('menu.clients')}</Link>
+                      <Link to="/inbounds"><ImportOutlined aria-hidden />{t('menu.inbounds')}</Link>
+                      <Link to="/nodes"><ClusterOutlined aria-hidden />{t('menu.nodes')}</Link>
+                    </nav>
+                  </header>
                   <SponsorSlot slot="dashboard" />
 
                   {health && (
@@ -256,7 +279,22 @@ export default function IndexPage() {
                     </div>
                   )}
 
-                  <hr className="ov-rule" />
+                  <div className="ov-mid">
+                    <ThroughputCard
+                      status={status}
+                      up={history.series.netUp}
+                      down={history.series.netDown}
+                      labels={history.labels}
+                      isMobile={isMobile}
+                    />
+                    <ConnectionsCard
+                      status={status}
+                      tcp={history.series.tcpCount}
+                      udp={history.series.udpCount}
+                      labels={history.labels}
+                      isMobile={isMobile}
+                    />
+                  </div>
 
                   <div className="ov-vitals">
                     <VitalTile
@@ -339,22 +377,30 @@ export default function IndexPage() {
                     />
                   </div>
 
-                  <div className="ov-mid">
-                    <ThroughputCard
+                  <section className="novaa-operations">
+                    <h2>{t('pages.index.xrayStatus')}</h2>
+                    <OverviewActionBar
                       status={status}
-                      up={history.series.netUp}
-                      down={history.series.netDown}
-                      labels={history.labels}
                       isMobile={isMobile}
+                      accessLogEnable={accessLogEnable}
+                      panelVersion={displayVersion}
+                      latestVersion={panelUpdateInfo.latestVersion}
+                      updateAvailable={panelUpdateInfo.updateAvailable}
+                      historyRange={historyRange}
+                      onHistoryRangeChange={changeHistoryRange}
+                      onStopXray={stopXray}
+                      onRestartXray={restartXray}
+                      onOpenLogs={() => setLogsOpen(true)}
+                      onOpenXrayLogs={() => setXrayLogsOpen(true)}
+                      onOpenAmneziaWGLogs={() => setAmneziawgLogsOpen(true)}
+                      onOpenConfig={openConfig}
+                      onOpenBackup={() => setBackupOpen(true)}
+                      onOpenSystemHistory={() => setSysHistoryOpen(true)}
+                      onOpenXrayMetrics={() => setXrayMetricsOpen(true)}
+                      onOpenPanelUpdate={() => setPanelUpdateOpen(true)}
+                      onOpenVersionSwitch={() => setVersionOpen(true)}
                     />
-                    <ConnectionsCard
-                      status={status}
-                      tcp={history.series.tcpCount}
-                      udp={history.series.udpCount}
-                      labels={history.labels}
-                      isMobile={isMobile}
-                    />
-                  </div>
+                  </section>
 
                   <SystemStrip
                     status={status}
