@@ -1,0 +1,75 @@
+name: Novaa Ubuntu preview package
+
+on:
+  push:
+    branches:
+      - novaa/v0.1-branding
+    paths:
+      - 'frontend/**'
+      - 'internal/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/novaa-ubuntu-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novaa-ubuntu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+      - name: Build and verify panel
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          CGO_ENABLED=1 go build -trimpath -ldflags="-w -s" -o build/x-ui .
+          ./build/x-ui -v
+      - name: Collect upstream runtime dependencies
+        run: sh DockerInit.sh "${{ matrix.arch }}"
+      - name: Package native Ubuntu preview
+        run: |
+          set -euo pipefail
+          mkdir -p package/x-ui
+          cp -a build/. package/x-ui/
+          cp x-ui.service.debian x-ui.sh package/x-ui/
+          cp LICENSE package/x-ui/
+          printf '%s\n' "$GITHUB_SHA" > package/x-ui/novaa-source-commit
+          chmod 755 package/x-ui/x-ui package/x-ui/x-ui.sh
+          tar -C package -czf "novaa-ubuntu24.04-${{ matrix.arch }}.tar.gz" x-ui
+          sha256sum "novaa-ubuntu24.04-${{ matrix.arch }}.tar.gz" > "novaa-ubuntu24.04-${{ matrix.arch }}.tar.gz.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: novaa-ubuntu24.04-${{ matrix.arch }}
+          path: |
+            novaa-ubuntu24.04-${{ matrix.arch }}.tar.gz
+            novaa-ubuntu24.04-${{ matrix.arch }}.tar.gz.sha256
+          if-no-files-found: error
