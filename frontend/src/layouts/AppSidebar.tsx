@@ -454,7 +454,7 @@ export default function AppSidebar() {
       </Layout.Sider>
 
       <Drawer
-        placement="left"
+        placement={document.documentElement.dir === 'rtl' ? 'right' : 'left'}
         closable={false}
         open={drawerOpen}
         rootClassName={currentTheme}

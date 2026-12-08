@@ -1048,6 +1048,7 @@ export class IntlUtil {
     const locale = calendar === 'jalalian' ? 'fa-IR' : resolvedLanguage;
 
     const intlOptions: Intl.DateTimeFormatOptions = {
+      calendar: calendar === 'jalalian' ? 'persian' : 'gregory',
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',

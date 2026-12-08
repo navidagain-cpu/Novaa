@@ -386,3 +386,6 @@ body.dark .ant-drawer-body .drawer-menu .ant-menu-item-group-list {
   white-space: nowrap;
 }
 body.dark .ant-drawer-content, body.dark .ant-drawer-body { background-color: #121323; }
+
+[dir='rtl'] .drawer-handle { left: auto; right: 12px; }
+[dir='rtl'] .sider-brand { padding-inline: 10px; }
