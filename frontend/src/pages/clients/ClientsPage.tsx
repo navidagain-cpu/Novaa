@@ -1372,7 +1372,9 @@ export default function ClientsPage() {
                   <Col span={24}>
                     <header className="novaa-clients-heading">
                       <h1>{t('menu.clients')}</h1>
-                      <span className="novaa-clients-count">{summary.total.toLocaleString()} {t('clients')}</span>
+                      <span className="novaa-clients-count">
+                        {summary.total.toLocaleString()} {t('clients')}
+                      </span>
                     </header>
                     <Card size="small" hoverable className="summary-card">
                       <Row gutter={[16, 12]}>
