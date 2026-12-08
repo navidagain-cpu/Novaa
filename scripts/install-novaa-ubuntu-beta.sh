@@ -16,7 +16,7 @@ exec 9>/run/lock/novaa-beta-install.lock
 flock -n 9 || die 'Another Novaa installer is running.'
 
 repo='https://github.com/navidagain-cpu/Novaa.git'
-revision='73d0253c04377757ffb0b7bad28b906ea5b6df66'
+revision='24d46eb2eef817d659b45a751dd71e1575045b46'
 image="novaa-beta:${revision:0:12}"
 name=novaa-beta
 state=/opt/novaa-beta
@@ -71,7 +71,14 @@ git -C "$work" fetch --depth 1 origin "$revision"
 git -C "$work" checkout -q --detach FETCH_HEAD
 [[ $(git -C "$work" rev-parse HEAD) == "$revision" ]] || die 'Source revision mismatch.'
 printf 'Building Novaa from %s.\n' "$revision"
-DOCKER_BUILDKIT=1 docker build -t "$image" "$work"
+build_log=/var/log/novaa-beta-build.log
+: > "$build_log"
+chmod 600 "$build_log"
+if ! DOCKER_BUILDKIT=1 docker build --progress=plain -t "$image" "$work" 2>&1 | tee "$build_log"; then
+  printf '\nBuild failed. Complete log: %s\n' "$build_log" >&2
+  grep -iE 'error|failed|cannot find|could not|killed|out of memory|enoent|rollup|rolldown' "$build_log" | tail -n 40 >&2 || true
+  exit 1
+fi
 
 # Keep a separate, persistent SQLite store; never share the original panel DB.
 mkdir -m 700 "$state"
